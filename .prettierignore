@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+build
+dist
+coverage
+playwright-report
+test-results
+package-lock.json
+# Pre-existing governance files owned by A0 (do not reformat outside ownership)
+README.md
+CHANGELOG.md
+context.md
+dev-log.md
+docs/plan/
+docs/handoffs/TEMPLATE.md
+docs/handoffs/T-002.md

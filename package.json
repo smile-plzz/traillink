@@ -1,0 +1,27 @@
+{
+  "name": "traillink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TrailLink — bilingual (Bangla & English), offline-first PWA for trekking intelligence in Bandarban, Bangladesh",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "node infra/scripts/typecheck.mjs",
+    "test": "node infra/scripts/run-tests.mjs",
+    "contracts:validate": "node infra/scripts/validate-contracts.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  }
+}

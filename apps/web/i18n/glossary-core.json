@@ -1,0 +1,534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0.0",
+  "owner": "A14 (Localisation)",
+  "task_id": "T-110",
+  "last_updated": "2026-11-27",
+  "locales": ["en", "bn"],
+  "notes": "Seed glossary for TrailLink Release 1 MVP (Bandarban, Bangladesh). No military/security tactical locations are included per FR-GEO-09 and Guardrail G-04.",
+  "trust_labels": {
+    "officially_verified": {
+      "key": "common.trust.officially_verified",
+      "en": "Officially Verified (L4)",
+      "bn": "আনুষ্ঠানিকভাবে যাচাইকৃত (L4)",
+      "short_en": "Official (L4)",
+      "short_bn": "অফিশিয়াল (L4)",
+      "tone": "authoritative",
+      "usage": "Used exclusively on active access notices authored or verified by an L4 Authorised Notice Verifier (aligns with POL-TRUST-001)."
+    },
+    "locally_confirmed": {
+      "key": "common.trust.locally_confirmed",
+      "en": "Locally Confirmed",
+      "bn": "স্থানীয়ভাবে নিশ্চিতকৃত",
+      "short_en": "Local Confirm",
+      "short_bn": "স্থানীয় তথ্য",
+      "tone": "positive_contextual",
+      "usage": "Used when a verified L3 local provider or L2 contributor confirms an on-ground observation; never overrides Official Notice."
+    },
+    "recent_visitor_report": {
+      "key": "common.trust.recent_visitor_report",
+      "en": "Recent Visitor Report",
+      "bn": "সাম্প্রতিক ভ্রমণকারীর প্রতিবেদন",
+      "short_en": "Visitor Report",
+      "short_bn": "ভ্রমণকারী রিপোর্ট",
+      "tone": "informational",
+      "usage": "Used on L1+ trekker community posts and visitor-sourced availability within the fresh observation window."
+    },
+    "community_corroborated": {
+      "key": "common.trust.community_corroborated",
+      "en": "Community Corroborated",
+      "bn": "কমিউনিটি দ্বারা সমর্থিত",
+      "short_en": "Corroborated",
+      "short_bn": "সমর্থিত",
+      "tone": "informational",
+      "usage": "Used when multiple independent L1+ reports or confirm votes align; never promotes or modifies L4 official access status."
+    },
+    "unverified": {
+      "key": "common.trust.unverified",
+      "en": "Unverified",
+      "bn": "অযাচাইকৃত",
+      "short_en": "Unverified",
+      "short_bn": "অযাচাইকৃত",
+      "tone": "caution",
+      "usage": "Default status for destinations without an active L4 official notice or uncorroborated single claims."
+    },
+    "outdated": {
+      "key": "common.trust.outdated",
+      "en": "Outdated — Needs Update",
+      "bn": "পুরোনো তথ্য — হালনাগাদ প্রয়োজন",
+      "short_en": "Outdated",
+      "short_bn": "পুরোনো",
+      "tone": "warning",
+      "usage": "Triggered when observed_at or effective_until exceeds freshness policy window, or when flagged outdated."
+    },
+    "disputed": {
+      "key": "common.trust.disputed",
+      "en": "Disputed Report",
+      "bn": "বিতর্কিত প্রতিবেদন",
+      "short_en": "Disputed",
+      "short_bn": "বিতর্কিত",
+      "tone": "warning",
+      "usage": "Applied by moderators on conflicting community reports or shown when provider and visitor availability conflict."
+    },
+    "cached_not_live": {
+      "key": "common.trust.cached_not_live",
+      "en": "Cached Offline Notice — Verify Locally Before Travel",
+      "bn": "অফলাইনে সংরক্ষিত নোটিশ — ভ্রমণের আগে স্থানীয়ভাবে যাচাই করুন",
+      "short_en": "Cached Offline",
+      "short_bn": "সংরক্ষিত (অফলাইন)",
+      "tone": "offline_warning",
+      "usage": "Mandatory banner whenever viewing offline packs or cached notices/availability; must pair with last_synced_at and strictly avoid the word 'live'."
+    },
+    "route_not_permission": {
+      "key": "common.trust.route_not_permission",
+      "en": "A mapped route or pin is not entry permission or a guarantee of safety.",
+      "bn": "মানচিত্রে প্রদর্শিত রুট বা পিন প্রবেশের অনুমতি বা নিরাপত্তার নিশ্চয়তা দেয় না।",
+      "short_en": "Route ≠ Permission",
+      "short_bn": "রুট মানেই অনুমতি নয়",
+      "tone": "safety_disclaimer",
+      "usage": "Mandatory persistent disclaimer on interactive map view, every route card, and every route detail page."
+    }
+  },
+  "access_statuses": {
+    "open": {
+      "en": "Open",
+      "bn": "খোলা"
+    },
+    "restricted": {
+      "en": "Restricted",
+      "bn": "সীমিত প্রবেশাধিকার"
+    },
+    "permit_required": {
+      "en": "Permit Required",
+      "bn": "অনুমতিপত্র (পারমিট) প্রয়োজন"
+    },
+    "closed": {
+      "en": "Closed",
+      "bn": "বন্ধ"
+    },
+    "seasonal_closure": {
+      "en": "Seasonal Closure",
+      "bn": "মৌসুমী বন্ধ"
+    },
+    "unverified": {
+      "en": "Unverified",
+      "bn": "অযাচাইকৃত"
+    }
+  },
+  "availability_statuses": {
+    "available": {
+      "en": "Available",
+      "bn": "জায়গা খালি আছে"
+    },
+    "limited": {
+      "en": "Limited Space",
+      "bn": "সীমিত জায়গা"
+    },
+    "full": {
+      "en": "Full",
+      "bn": "পূর্ণ"
+    },
+    "closed": {
+      "en": "Closed",
+      "bn": "বন্ধ"
+    },
+    "unknown": {
+      "en": "Unknown",
+      "bn": "অজানা"
+    }
+  },
+  "verification_tiers": {
+    "L0": {
+      "en": "L0 Public Visitor",
+      "bn": "L0 সাধারণ দর্শনার্থী"
+    },
+    "L1": {
+      "en": "L1 Verified Account",
+      "bn": "L1 যাচাইকৃত অ্যাকাউন্ট"
+    },
+    "L2": {
+      "en": "L2 Verified Contributor",
+      "bn": "L2 যাচাইকৃত অবদানকারী"
+    },
+    "L3": {
+      "en": "L3 Verified Provider / Organiser",
+      "bn": "L3 যাচাইকৃত সেবাদাতা / আয়োজক"
+    },
+    "L4": {
+      "en": "L4 Authorised Notice Verifier",
+      "bn": "L4 অনুমোদিত নোটিশ যাচাইকারী"
+    }
+  },
+  "post_categories": {
+    "trail_condition": {
+      "en": "Trail Condition",
+      "bn": "ট্রেইলের অবস্থা"
+    },
+    "water_weather": {
+      "en": "Water & Weather",
+      "bn": "পানি ও আবহাওয়া"
+    },
+    "transport": {
+      "en": "Transport",
+      "bn": "যাতায়াত ও পরিবহন"
+    },
+    "general_note": {
+      "en": "General Note",
+      "bn": "সাধারণ তথ্য"
+    },
+    "sensitive_safety": {
+      "en": "Sensitive Safety Report (Withheld Review)",
+      "bn": "সংবেদনশীল নিরাপত্তা প্রতিবেদন (পর্যালোচনাধীন)"
+    }
+  },
+  "destination_types": [
+    {
+      "code": "peak",
+      "en": "Peak / Summit",
+      "bn": "চূড়া / পাহাড়",
+      "alternate_spellings": ["Mountain", "Hilltop", "Summit"],
+      "transliterations": ["pahar", "chura", "chuda", "haphong"]
+    },
+    {
+      "code": "waterfall",
+      "en": "Waterfall",
+      "bn": "ঝর্ণা / জলপ্রপাত",
+      "alternate_spellings": ["Falls", "Cascade"],
+      "transliterations": ["jhorna", "jharna", "khum", "jolopropat"]
+    },
+    {
+      "code": "lake",
+      "en": "Lake",
+      "bn": "লেক / হ্রদ",
+      "alternate_spellings": ["Pond"],
+      "transliterations": ["lake", "hrad", "bil"]
+    },
+    {
+      "code": "para",
+      "en": "Para (Hill Village)",
+      "bn": "পাড়া (পাহাড়ি গ্রাম)",
+      "alternate_spellings": ["Village", "Hamlet", "Settlement"],
+      "transliterations": ["para", "parha", "gram"]
+    },
+    {
+      "code": "valley",
+      "en": "Valley / Gorge",
+      "bn": "উপত্যকা / খুম",
+      "alternate_spellings": ["Canyon", "Gorge"],
+      "transliterations": ["upottoka", "khum", "kum"]
+    },
+    {
+      "code": "trailhead",
+      "en": "Trailhead / Starting Point",
+      "bn": "ট্রেইলহেড / যাত্রা শুরুর স্থান",
+      "alternate_spellings": ["Start Point", "Base"],
+      "transliterations": ["trailhead", "ghat", "bazar"]
+    },
+    {
+      "code": "water_source",
+      "en": "Stream / Water Source",
+      "bn": "ঝিরি / ছড়া (পানির উৎস)",
+      "alternate_spellings": ["Creek", "Stream", "Spring"],
+      "transliterations": ["jhiri", "jiri", "chhara", "chora", "khal"]
+    },
+    {
+      "code": "viewpoint",
+      "en": "Viewpoint / Ridge",
+      "bn": "ভিউপয়েন্ট / রিজ",
+      "alternate_spellings": ["Lookout", "Ridge"],
+      "transliterations": ["viewpoint", "ridge"]
+    },
+    {
+      "code": "admin_hub",
+      "en": "Administrative Reference Hub",
+      "bn": "প্রশাসনিক রেফারেন্স কেন্দ্র",
+      "alternate_spellings": ["Permit Hub", "Upazila Centre"],
+      "transliterations": ["sadar", "bazar", "upazila"]
+    }
+  ],
+  "administrative_and_bandarban_terms": {
+    "hierarchy_terms": [
+      {
+        "code": "district",
+        "en": "District",
+        "bn": "জেলা",
+        "transliterations": ["zila", "jela"]
+      },
+      {
+        "code": "upazila",
+        "en": "Upazila",
+        "bn": "উপজেলা",
+        "transliterations": ["upazila", "upozila", "thana"]
+      },
+      {
+        "code": "union",
+        "en": "Union",
+        "bn": "ইউনিয়ন",
+        "transliterations": ["union", "parishad"]
+      },
+      {
+        "code": "mouza",
+        "en": "Mouza",
+        "bn": "মৌজা",
+        "transliterations": ["mouza", "mauza"]
+      },
+      {
+        "code": "para",
+        "en": "Para",
+        "bn": "পাড়া",
+        "transliterations": ["para", "parha"]
+      },
+      {
+        "code": "sadar",
+        "en": "Sadar (Headquarters)",
+        "bn": "সদর",
+        "transliterations": ["sadar", "sodor"]
+      },
+      {
+        "code": "permit",
+        "en": "Travel Permit / Administrative Clearance",
+        "bn": "ভ্রমণ অনুমতিপত্র / প্রশাসনিক ছাড়পত্র",
+        "transliterations": ["permit", "parmit", "onumoti"]
+      },
+      {
+        "code": "homestay",
+        "en": "Para Homestay / Cottage",
+        "bn": "পাড়া হোমস্টে / কটেজ",
+        "transliterations": ["homestay", "cottage", "karbari"]
+      },
+      {
+        "code": "local_guide",
+        "en": "Local Trekking Guide",
+        "bn": "স্থানীয় ট্রেকিং গাইড",
+        "transliterations": ["guide", "gaid"]
+      },
+      {
+        "code": "jhiri",
+        "en": "Jhiri (Hill Stream)",
+        "bn": "ঝিরি (পাহাড়ি নালা)",
+        "transliterations": ["jhiri", "jiri"]
+      },
+      {
+        "code": "khum",
+        "en": "Khum (Deep Rock Gorge / Pool)",
+        "bn": "খুম (গভীর পাথুরে গিরিখাত)",
+        "transliterations": ["khum", "kum"]
+      },
+      {
+        "code": "chhara",
+        "en": "Chhara (Creek / Tributary)",
+        "bn": "ছড়া",
+        "transliterations": ["chhara", "chora", "chara"]
+      },
+      {
+        "code": "chander_gari",
+        "en": "Chander Gari (4WD Hill Jeep)",
+        "bn": "চাঁদের গাড়ি",
+        "transliterations": ["chander gari", "chander gadi", "chandergari"]
+      }
+    ],
+    "bandarban_upazilas": [
+      {
+        "slug": "bandarban-sadar",
+        "en": "Bandarban Sadar",
+        "bn": "বান্দরবান সদর",
+        "alternate_spellings": ["Bandarban Town", "Sadar"],
+        "transliterations": ["bandarban", "bandorban", "sadar", "sodor"]
+      },
+      {
+        "slug": "ruma",
+        "en": "Ruma",
+        "bn": "রুমা",
+        "alternate_spellings": ["Ruma Bazar"],
+        "transliterations": ["ruma", "rooma", "rumabazar"]
+      },
+      {
+        "slug": "thanchi",
+        "en": "Thanchi",
+        "bn": "থানচি",
+        "alternate_spellings": ["Thanchi Bazar"],
+        "transliterations": ["thanchi", "thanci", "tanchi"]
+      },
+      {
+        "slug": "rowangchhari",
+        "en": "Rowangchhari",
+        "bn": "রোয়াংছড়ি",
+        "alternate_spellings": ["Roangchhari", "Rowangchari", "Roangchari"],
+        "transliterations": ["rowangchhari", "roangchhari", "rowangchari", "roangchari"]
+      },
+      {
+        "slug": "lama",
+        "en": "Lama",
+        "bn": "লামা",
+        "alternate_spellings": ["Lama Bazar"],
+        "transliterations": ["lama"]
+      },
+      {
+        "slug": "alikadam",
+        "en": "Alikadam",
+        "bn": "আলীকদম",
+        "alternate_spellings": ["Ali Kadam", "Alikodom"],
+        "transliterations": ["alikadam", "ali kadam", "alikodom"]
+      },
+      {
+        "slug": "naikhongchhari",
+        "en": "Naikhongchhari",
+        "bn": "নাইক্ষ্যংছড়ি",
+        "alternate_spellings": ["Naikhongchari", "Nikhangchhari"],
+        "transliterations": ["naikhongchhari", "naikhongchari", "naikhyongchhari"]
+      }
+    ],
+    "seed_destinations": [
+      {
+        "slug": "keokradong",
+        "en": "Keokradong",
+        "bn": "কেওক্রাডং",
+        "type": "peak",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Keokradong Peak", "Kewkradong"],
+        "transliterations": ["keokradong", "kewkradong", "keokradang", "kewkradang"]
+      },
+      {
+        "slug": "boga-lake",
+        "en": "Boga Lake",
+        "bn": "বগা লেক",
+        "type": "lake",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Bogakain Lake", "Baga Lake", "Bogalake"],
+        "transliterations": ["bogalake", "boga lake", "baga lake", "bogakain", "বগালেক"]
+      },
+      {
+        "slug": "baklai-para",
+        "en": "Baklai Para",
+        "bn": "বাকলাই পাড়া",
+        "type": "para",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Boklai Para", "Baklai", "Boklai"],
+        "transliterations": ["baklai para", "boklai para", "baklaipara", "boklaipara", "baklai"]
+      },
+      {
+        "slug": "tajingdong",
+        "en": "Tajingdong (Bijoy)",
+        "bn": "তাজিংডং (বিজয়)",
+        "type": "peak",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Tazingdong", "Tajingdong", "Bijoy Peak"],
+        "transliterations": ["tajingdong", "tazingdong", "tajindong", "tazindong", "bijoy"]
+      },
+      {
+        "slug": "boarding-para",
+        "en": "Boarding Para",
+        "bn": "বোর্ডিং পাড়া",
+        "type": "para",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Bording Para", "Boardinghpara", "Boparding"],
+        "transliterations": [
+          "boarding para",
+          "bording para",
+          "boardinghpara",
+          "boparding",
+          "boardingpara"
+        ]
+      },
+      {
+        "slug": "nafakhum",
+        "en": "Nafakhum Waterfall",
+        "bn": "নাফাখুম জলপ্রপাত",
+        "type": "waterfall",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Nafakhum", "Nafa Khum", "Naphakhum"],
+        "transliterations": ["nafakhum", "nafa khum", "naphakhum", "nafakhum waterfall"]
+      },
+      {
+        "slug": "amiakhum",
+        "en": "Amiakhum Waterfall",
+        "bn": "আমিয়াখুম জলপ্রপাত",
+        "type": "waterfall",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Amiakhum", "Amia Khum", "Amiyakum"],
+        "transliterations": ["amiakhum", "amia khum", "amiyakhum", "amiakum"]
+      },
+      {
+        "slug": "remakri",
+        "en": "Remakri",
+        "bn": "রেমাক্রি",
+        "type": "trailhead",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Remakri Bazar", "Remakry"],
+        "transliterations": ["remakri", "remakry", "rimakri"]
+      },
+      {
+        "slug": "tindu",
+        "en": "Tindu",
+        "bn": "তিন্দু",
+        "type": "para",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Tindu Bazar"],
+        "transliterations": ["tindu", "tendu"]
+      },
+      {
+        "slug": "saka-haphong",
+        "en": "Saka Haphong",
+        "bn": "সাকা হাফং",
+        "type": "peak",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Mowdok Taung", "Tlang Moy"],
+        "transliterations": ["saka haphong", "sakahaphong", "shaka haphong", "mowdok taung"]
+      },
+      {
+        "slug": "jadiphai-waterfall",
+        "en": "Jadiphai Waterfall",
+        "bn": "জাদিপাই ঝর্ণা",
+        "type": "waterfall",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Jadiphai", "Jadipai", "Jadipai Jhorna"],
+        "transliterations": ["jadiphai", "jadipai", "jadiphai jhorna"]
+      },
+      {
+        "slug": "rijuk-waterfall",
+        "en": "Rijuk Waterfall",
+        "bn": "ঋজুক ঝর্ণা",
+        "type": "waterfall",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Rijuk Jhorna", "Rijook"],
+        "transliterations": ["rijuk", "rijook", "rijuk jhorna"]
+      },
+      {
+        "slug": "debotakhum",
+        "en": "Debotakhum",
+        "bn": "দেবতাখুম",
+        "type": "valley",
+        "upazila_slug": "rowangchhari",
+        "alternate_spellings": ["Debota Khum", "Debatakhum"],
+        "transliterations": ["debotakhum", "debota khum", "debatakhum", "devotakhum"]
+      },
+      {
+        "slug": "chimbuk-hill",
+        "en": "Chimbuk Hill",
+        "bn": "চিম্বুক পাহাড়",
+        "type": "viewpoint",
+        "upazila_slug": "bandarban-sadar",
+        "alternate_spellings": ["Chimbuk"],
+        "transliterations": ["chimbuk", "chimbuk pahar"]
+      },
+      {
+        "slug": "nilgiri",
+        "en": "Nilgiri",
+        "bn": "নীলগিরি",
+        "type": "viewpoint",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Nilgiri Hill"],
+        "transliterations": ["nilgiri", "neelgiri"]
+      },
+      {
+        "slug": "dim-pahar",
+        "en": "Dim Pahar",
+        "bn": "ডিম পাহাড়",
+        "type": "viewpoint",
+        "upazila_slug": "alikadam",
+        "alternate_spellings": ["Alikadam-Thanchi Road Pass"],
+        "transliterations": ["dim pahar", "dimpahar"]
+      }
+    ]
+  }
+}
