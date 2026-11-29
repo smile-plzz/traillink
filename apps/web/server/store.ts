@@ -877,7 +877,9 @@ function buildInitialState(): TrailLinkStoreState {
   };
 }
 
-const DEFAULT_STORE_PATH = path.resolve(process.cwd(), '.traillink-local-db.json');
+const DEFAULT_STORE_PATH = process.env.VERCEL
+  ? '/tmp/.traillink-local-db.json'
+  : path.resolve(process.cwd(), '.traillink-local-db.json');
 
 declare global {
   var __traillinkMemoryStore: TrailLinkStoreState | undefined;
@@ -899,10 +901,16 @@ export function loadStore(): TrailLinkStoreState {
   try {
     if (existsSync(storeFile)) {
       const raw = readFileSync(storeFile, 'utf8');
-      return JSON.parse(raw) as TrailLinkStoreState;
+      const parsed = JSON.parse(raw) as TrailLinkStoreState;
+      globalThis.__traillinkMemoryStore = parsed;
+      return parsed;
     }
   } catch {
-    // Fall back to fresh seeded state if store file is malformed
+    // Fall back to in-memory or fresh seeded state if store file is malformed
+  }
+
+  if (globalThis.__traillinkMemoryStore) {
+    return globalThis.__traillinkMemoryStore;
   }
 
   const initial = buildInitialState();
@@ -911,15 +919,15 @@ export function loadStore(): TrailLinkStoreState {
 }
 
 export function saveStore(state: TrailLinkStoreState): void {
+  globalThis.__traillinkMemoryStore = state;
   if (useMemoryOnly()) {
-    globalThis.__traillinkMemoryStore = state;
     return;
   }
   const storeFile = process.env.TRAILLINK_STORE_FILE || DEFAULT_STORE_PATH;
   try {
     writeFileSync(storeFile, JSON.stringify(state, null, 2), 'utf8');
   } catch {
-    globalThis.__traillinkMemoryStore = state;
+    // Already preserved in globalThis.__traillinkMemoryStore
   }
 }
 
