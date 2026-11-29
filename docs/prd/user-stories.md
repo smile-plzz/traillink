@@ -37,20 +37,20 @@
 
 **Linked FRs:** `FR-VER-01`–`FR-VER-09` | **Status:** MVP
 
-- **`US-B01` — Email/Phone Sign-Up to L1 Verified Account (`L0 → L1 Trekker/Provider/Organiser`)**
-  - _As a_ visitor (`L0`), _I want_ to verify my email or phone to reach `L1` and choose my account type (`trekker`, `organiser`, `provider`), _so that_ I can post trail observations, flag inaccuracies, and suggest geo edits.
+- **`US-B01` — Instant Sign-Up to L1 Account (`L0 → L1 Trekker/Provider/Organiser`)**
+  - _As a_ visitor (`L0`), _I want_ to sign up instantly via email/password or OAuth with zero OTP or admin approval barrier and choose my account type (`trekker`, `organiser`, `provider`), _so that_ I can immediately post trail observations, propose routes, log visitor availability, flag inaccuracies, and suggest geo edits.
   - _FRs:_ `FR-VER-01`, `FR-VER-02`, `FR-VER-04`
-  - _Acceptance Criteria:_ Completing OTP/magic-link upgrades tier to `L1` independently of account `role`.
+  - _Acceptance Criteria:_ Completing email/password or OAuth sign-up grants `L1` immediately (no OTP or admin approval required) independently of account `role`.
 
 - **`US-B02` — Organiser Account Scoped to Trekker Capabilities in MVP (`L1–L3 Organiser`)**
   - _As an_ `organiser` in Release 1, _I want_ an account labelled with my role while using standard trekker intelligence capabilities, _so that_ my identity is ready for future releases without exposing unbuilt expedition tools.
   - _FRs:_ `FR-VER-01`, `FR-VER-03`
   - _Acceptance Criteria:_ `organiser` accounts authenticate cleanly and exercise `trekker` capabilities at their `L*` tier; zero expedition-planning/group-management screens exist.
 
-- **`US-B03` — Earn L2 Contributor or L3 Provider Verification (`L1 → L2/L3`)**
-  - _As a_ regular contributor or para homestay host, _I want_ to apply for `L2` (verified contributor) or `L3` (verified provider) status through admin review, _so that_ trekkers can trust my trail contributions or official host availability updates.
+- **`US-B03` — Earn Optional L2 Contributor Badge or L3 Provider Verification (`L1 → L2/L3`)**
+  - _As a_ regular contributor or para homestay host, _I want_ to apply for an optional `L2` (verified contributor) trust badge or `L3` (verified provider) status through admin review, _so that_ trekkers can recognize trusted trail contributors or official host availability updates.
   - _FRs:_ `FR-VER-05`, `FR-VER-06`, `FR-VER-09`
-  - _Acceptance Criteria:_ Verification requests enter admin review queue; approval updates `verification_tier`, writes an audit log entry, and unlocks tier-specific privileges (`L2` route proposals, `L3` provider availability).
+  - _Acceptance Criteria:_ Verification requests enter admin review queue; approval updates `verification_tier` and writes an audit log entry. In Release 1 MVP, `L2` is an optional non-blocking trust badge only (never a hard permission gate), while `L3` unlocks provider-sourced availability submissions.
 
 - **`US-B04` — Admin Appointment of L4 Authorised Notice Verifiers (`Admin → L4`)**
   - _As a_ platform `admin`, _I want_ to grant and audit `L4` notice verifier credentials only to authorised verifiers, _so that_ official access statuses remain tightly governed.
@@ -103,17 +103,17 @@
 - **`US-E01` — Admin-Seeded Canonical Destinations & Community Geo Suggestions (`Admin` & `L1+`)**
   - _As an_ `L1+` trekker, _I want_ to suggest coordinate corrections, bilingual names/aliases, or missing paras via a community suggestion form without altering canonical records directly, _so that_ Bandarban geography improves safely under admin review.
   - _FRs:_ `FR-GEO-01`–`FR-GEO-12`
-  - _Acceptance Criteria:_ Suggestion writes to `geo_suggestions`; admin approves/rejects; approval updates canonical record while preserving `destination_id` and writing revision history.
+  - _Acceptance Criteria:_ Seed corpus covers all 7 Bandarban upazilas and ~21 canonical destinations (including Sherkor Para, Sunsowang Para, Darjeeling Para, Ruma Bazar, Thanchi Bazar); suggestion writes to `geo_suggestions`; admin approves/rejects; approval updates canonical record while preserving `destination_id` and writing revision history.
 
 - **`US-E02` — View Multiple Trail Routes with Non-Permission Warning (`L0 Public`)**
   - _As a_ trekker (`L0`), _I want_ to inspect mapped routes, distance, elevation gain, and water/para waypoints alongside the governing official access notice and an explicit "route is not permission" disclaimer, _so that_ I can plan safely without relying on live GPS tracking.
   - _FRs:_ `FR-ROUTE-01`–`FR-ROUTE-04`, `FR-ROUTE-06`–`FR-ROUTE-08`, `FR-ROUTE-10`
   - _Acceptance Criteria:_ Route detail shows geometry, static elevation/waypoint stats, linked official access status, and explicit bilingual disclaimer; no live GPS recording exists.
 
-- **`US-E03` — Propose New or Updated Trail Routes (`L2+ Contributor`)**
-  - _As an_ `L2+` verified contributor, _I want_ to upload a sanitized GPX/GeoJSON route proposal for review, _so that_ valid alternate approaches can be added to canonical destinations.
+- **`US-E03` — Propose New or Updated Trail Routes (`L1+ Contributor`)**
+  - _As an_ `L1+` contributor, _I want_ to upload a sanitized GPX/GeoJSON route proposal for review, _so that_ valid alternate approaches can be added to canonical destinations with zero extra verification friction.
   - _FRs:_ `FR-ROUTE-05`, `FR-ROUTE-09`
-  - _Acceptance Criteria:_ Validated GPX/GeoJSON enters `pending_review`; invalid bounds or unsafe XML/XSS tags are rejected; `L1`/`L0` cannot submit route geometry.
+  - _Acceptance Criteria:_ `L1+` validated GPX/GeoJSON enters `pending_review`; invalid bounds or unsafe XML/XSS tags are rejected; `L0` cannot submit route geometry.
 
 ---
 
@@ -180,7 +180,7 @@
 **Linked FRs:** `FR-OFF-01`–`FR-OFF-08`, `FR-ACC-10`, `FR-VOT-07`, `FR-POST-11` | **Status:** MVP
 
 - **`US-J01` — Save Destinations & Map Regions for Offline Trail Use (`L0–L4`)**
-  - _As a_ trekker heading into no-signal areas of Bandarban, _I want_ to save a destination pack (summary, routes, waypoints, availability, official notice, recent posts, and licence-permitted map tiles) and see clear `last_synced_at` stamps when offline, _so that_ I have reliable reference data without ever mistaking cached notices for live updates.
+  - _As a_ trekker heading into no-signal areas of Bandarban, _I want_ to save a destination pack (summary, routes, waypoints, availability, official notice, recent posts, and self-hosted Bandarban PMTiles/Protomaps OSM-derived map tiles) and see clear `last_synced_at` stamps when offline, _so that_ I have reliable reference data without ever mistaking cached notices for live updates.
   - _FRs:_ `FR-OFF-01`–`FR-OFF-05`, `FR-ACC-10`, `FR-ROUTE-10`
   - _Acceptance Criteria:_ Saved pack works with `navigator.onLine === false`; all cached views show `last_synced_at` and explicit Offline/Cached warning; uncached tiles fall back gracefully; user can delete saved packs to free storage.
 

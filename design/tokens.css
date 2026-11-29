@@ -1,0 +1,314 @@
+/**
+ * TrailLink Design Tokens (Release 1 MVP)
+ * Source of truth: design/design-tokens.md, docs/policy/trust-policy.md (POL-TRUST-001),
+ * and apps/web/i18n/glossary-core.json.
+ *
+ * High-contrast daylight mountain readability (WCAG 2.1 AA >= 4.5:1 text),
+ * strict visual separation of L4 Official Notices vs community/provider data,
+ * and Bangla script safety (minimum line-height 1.65).
+ */
+
+:root {
+  /* ==========================================================================
+   * 1. Core Surfaces, Borders, Text & Brand Palette (Daylight Readable)
+   * ========================================================================== */
+  --tl-bg-canvas: #f8faf9;
+  --tl-bg-surface: #ffffff;
+  --tl-bg-subtle: #f1f5f3;
+
+  --tl-border-default: #cbd5e1;
+  --tl-border-strong: #64748b;
+
+  --tl-text-primary: #0f172a;
+  --tl-text-secondary: #334155;
+  --tl-text-muted: #475569;
+  --tl-text-inverse: #ffffff;
+
+  --tl-brand-primary: #0f5132;
+  --tl-brand-primary-hover: #0b3d25;
+  --tl-brand-primary-tint: #ecfdf5;
+  --tl-brand-accent: #b45309;
+
+  --tl-focus-ring: #0f5132;
+  --tl-backdrop: rgba(15, 23, 42, 0.56);
+
+  /* ==========================================================================
+   * 2. Official Access Notice Status Tokens (L4 Authoritative Only)
+   *    Never use these tokens for community post vote counts.
+   * ========================================================================== */
+  --tl-access-open-bg: #ecfdf5;
+  --tl-access-open-border: #059669;
+  --tl-access-open-text: #065f46;
+
+  --tl-access-permit-required-bg: #eff6ff;
+  --tl-access-permit-required-border: #2563eb;
+  --tl-access-permit-required-text: #1e40af;
+
+  --tl-access-restricted-bg: #fffbeb;
+  --tl-access-restricted-border: #d97706;
+  --tl-access-restricted-text: #92400e;
+
+  --tl-access-seasonal-closure-bg: #fff7ed;
+  --tl-access-seasonal-closure-border: #ea580c;
+  --tl-access-seasonal-closure-text: #9a3412;
+
+  --tl-access-closed-bg: #fef2f2;
+  --tl-access-closed-border: #dc2626;
+  --tl-access-closed-text: #991b1b;
+
+  --tl-access-unverified-bg: #f1f5f9;
+  --tl-access-unverified-border: #475569;
+  --tl-access-unverified-text: #334155;
+
+  /* ==========================================================================
+   * 3. Canonical Verification Label Tokens (All 7 POL-TRUST-001 Labels)
+   * ========================================================================== */
+  /* L4 Official Authority — unmistakable solid dark-slate seal */
+  --tl-trust-officially-verified-bg: #1e293b;
+  --tl-trust-officially-verified-border: #0f172a;
+  --tl-trust-officially-verified-text: #ffffff;
+
+  /* L3 Local Provider Confirmation */
+  --tl-trust-locally-confirmed-bg: #dcfce7;
+  --tl-trust-locally-confirmed-border: #16a34a;
+  --tl-trust-locally-confirmed-text: #14532d;
+
+  /* L1+ Recent Visitor Observation */
+  --tl-trust-recent-visitor-report-bg: #f8fafc;
+  --tl-trust-recent-visitor-report-border: #0284c7;
+  --tl-trust-recent-visitor-report-text: #0c4a6e;
+
+  /* >= 2 Independent L1+ Corroborated */
+  --tl-trust-community-corroborated-bg: #e0f2fe;
+  --tl-trust-community-corroborated-border: #7dd3fc;
+  --tl-trust-community-corroborated-text: #0369a1;
+
+  /* Default / Unconfirmed */
+  --tl-trust-unverified-bg: #f1f5f9;
+  --tl-trust-unverified-border: #94a3b8;
+  --tl-trust-unverified-text: #334155;
+
+  /* Past Freshness / Expiry Threshold */
+  --tl-trust-outdated-bg: #fef2f2;
+  --tl-trust-outdated-border: #fecaca;
+  --tl-trust-outdated-text: #991b1b;
+
+  /* Conflicting Reports / Active Challenge */
+  --tl-trust-disputed-bg: #fff7ed;
+  --tl-trust-disputed-border: #fb923c;
+  --tl-trust-disputed-text: #9a3412;
+
+  /* ==========================================================================
+   * 4. Verification Tier Tokens (L0 - L4)
+   * ========================================================================== */
+  --tl-tier-l0-bg: #f1f5f9;
+  --tl-tier-l0-border: #cbd5e1;
+  --tl-tier-l0-text: #475569;
+
+  --tl-tier-l1-bg: #f1f5f9;
+  --tl-tier-l1-border: #94a3b8;
+  --tl-tier-l1-text: #334155;
+
+  --tl-tier-l2-bg: #e0f2fe;
+  --tl-tier-l2-border: #7dd3fc;
+  --tl-tier-l2-text: #0369a1;
+
+  --tl-tier-l3-bg: #dcfce7;
+  --tl-tier-l3-border: #86efac;
+  --tl-tier-l3-text: #15803d;
+
+  --tl-tier-l4-bg: #1e293b;
+  --tl-tier-l4-border: #0f172a;
+  --tl-tier-l4-text: #ffffff;
+
+  /* ==========================================================================
+   * 5. Dual-Source Para Availability Tokens (L3 Provider vs L1+ Visitor)
+   * ========================================================================== */
+  --tl-availability-provider-panel-bg: #f0fdf4;
+  --tl-availability-provider-panel-border: #16a34a;
+  --tl-availability-provider-panel-text: #14532d;
+
+  --tl-availability-visitor-panel-bg: #f8fafc;
+  --tl-availability-visitor-panel-border: #0284c7;
+  --tl-availability-visitor-panel-text: #0c4a6e;
+
+  --tl-availability-available-bg: #dcfce7;
+  --tl-availability-available-border: #16a34a;
+  --tl-availability-available-text: #166534;
+
+  --tl-availability-limited-bg: #fef3c7;
+  --tl-availability-limited-border: #d97706;
+  --tl-availability-limited-text: #92400e;
+
+  --tl-availability-full-bg: #fee2e2;
+  --tl-availability-full-border: #dc2626;
+  --tl-availability-full-text: #991b1b;
+
+  --tl-availability-closed-bg: #f1f5f9;
+  --tl-availability-closed-border: #475569;
+  --tl-availability-closed-text: #1e293b;
+
+  --tl-availability-unknown-bg: #f8fafc;
+  --tl-availability-unknown-border: #94a3b8;
+  --tl-availability-unknown-text: #475569;
+
+  --tl-availability-discrepancy-bg: #fffbeb;
+  --tl-availability-discrepancy-border: #f59e0b;
+  --tl-availability-discrepancy-text: #78350f;
+
+  /* ==========================================================================
+   * 6. Freshness State Tokens (fresh / aging / stale)
+   * ========================================================================== */
+  --tl-freshness-fresh-bg: #ecfdf5;
+  --tl-freshness-fresh-border: #a7f3d0;
+  --tl-freshness-fresh-text: #065f46;
+
+  --tl-freshness-aging-bg: #fffbeb;
+  --tl-freshness-aging-border: #fde68a;
+  --tl-freshness-aging-text: #92400e;
+
+  --tl-freshness-stale-bg: #fef2f2;
+  --tl-freshness-stale-border: #fecaca;
+  --tl-freshness-stale-text: #991b1b;
+
+  /* ==========================================================================
+   * 7. Offline Warning, Safety Disclaimer & Moderation / Sync Queue Tokens
+   * ========================================================================== */
+  --tl-offline-bg: #fef3c7;
+  --tl-offline-border: #d97706;
+  --tl-offline-text: #78350f;
+
+  --tl-safety-bg: #fffbeb;
+  --tl-safety-border: #d97706;
+  --tl-safety-text: #92400e;
+
+  --tl-sync-queued-bg: #eff6ff;
+  --tl-sync-queued-border: #93c5fd;
+  --tl-sync-queued-text: #1e40af;
+
+  --tl-sync-failed-bg: #fef2f2;
+  --tl-sync-failed-border: #fca5a5;
+  --tl-sync-failed-text: #991b1b;
+
+  --tl-mod-published-bg: #ecfdf5;
+  --tl-mod-published-border: #a7f3d0;
+  --tl-mod-published-text: #065f46;
+
+  --tl-mod-withheld-bg: #faf5ff;
+  --tl-mod-withheld-border: #9333ea;
+  --tl-mod-withheld-text: #581c87;
+
+  --tl-mod-flagged-bg: #fff7ed;
+  --tl-mod-flagged-border: #fb923c;
+  --tl-mod-flagged-text: #9a3412;
+
+  --tl-mod-restricted-bg: #f8fafc;
+  --tl-mod-restricted-border: #94a3b8;
+  --tl-mod-restricted-text: #334155;
+
+  --tl-mod-hidden-bg: #f1f5f9;
+  --tl-mod-hidden-border: #64748b;
+  --tl-mod-hidden-text: #334155;
+
+  --tl-mod-removed-bg: #fef2f2;
+  --tl-mod-removed-border: #fca5a5;
+  --tl-mod-removed-text: #991b1b;
+
+  --tl-mod-archived-bg: #f1f5f9;
+  --tl-mod-archived-border: #cbd5e1;
+  --tl-mod-archived-text: #475569;
+
+  /* ==========================================================================
+   * 8. Typography & Bilingual Script-Safe Scale (Noto Sans Bengali + Inter)
+   * ========================================================================== */
+  --tl-font-sans-en: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --tl-font-sans-bn: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', system-ui, sans-serif;
+  --tl-font-active: var(--tl-font-sans-en), var(--tl-font-sans-bn);
+  --tl-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --tl-text-2xl: 1.5rem;
+  --tl-text-xl: 1.25rem;
+  --tl-text-lg: 1.125rem;
+  --tl-text-base: 1rem;
+  --tl-text-sm: 0.875rem;
+  --tl-text-xs: 0.75rem;
+
+  /* English line heights */
+  --tl-leading-en-2xl: 1.25;
+  --tl-leading-en-xl: 1.3;
+  --tl-leading-en-lg: 1.35;
+  --tl-leading-en-base: 1.5;
+  --tl-leading-en-sm: 1.45;
+  --tl-leading-en-xs: 1.4;
+
+  /* Bangla line heights (minimum 1.65 for body/metadata to protect matra/kar/juktakkhor) */
+  --tl-leading-bn-min: 1.65;
+  --tl-leading-bn-2xl: 1.65;
+  --tl-leading-bn-xl: 1.65;
+  --tl-leading-bn-lg: 1.65;
+  --tl-leading-bn-base: 1.75;
+  --tl-leading-bn-sm: 1.65;
+  --tl-leading-bn-xs: 1.65;
+
+  --tl-leading-active-base: var(--tl-leading-en-base);
+
+  /* ==========================================================================
+   * 9. Spacing, Radii, Elevation, Touch Targets & Z-Index
+   * ========================================================================== */
+  --tl-space-1: 0.25rem;
+  --tl-space-2: 0.5rem;
+  --tl-space-3: 0.75rem;
+  --tl-space-4: 1rem;
+  --tl-space-5: 1.25rem;
+  --tl-space-6: 1.5rem;
+  --tl-space-8: 2rem;
+
+  --tl-gutter-mobile: 1rem;
+  --tl-gutter-tablet: 1.5rem;
+  --tl-gutter-desktop: 2rem;
+  --tl-container-max: 1200px;
+
+  --tl-radius-sm: 0.375rem;
+  --tl-radius-md: 0.5rem;
+  --tl-radius-lg: 0.75rem;
+  --tl-radius-xl: 1rem;
+  --tl-radius-pill: 9999px;
+
+  --tl-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+  --tl-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --tl-shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.14), 0 4px 8px -4px rgba(15, 23, 42, 0.08);
+
+  /* Minimum WCAG / field-usability interactive hit target (44x44px) */
+  --tl-touch-target-min: 44px;
+  --tl-nav-height-mobile: 56px;
+
+  /* Z-index hierarchy */
+  --tl-z-map: 0;
+  --tl-z-map-controls: 10;
+  --tl-z-sticky-banner: 20;
+  --tl-z-nav: 30;
+  --tl-z-drawer: 40;
+  --tl-z-modal: 50;
+}
+
+/* Automatic Bangla script adjustments when <html lang="bn"> or [lang="bn"] */
+:root:lang(bn),
+[lang='bn'] {
+  --tl-font-active: var(--tl-font-sans-bn), var(--tl-font-sans-en);
+  --tl-leading-active-base: var(--tl-leading-bn-base);
+}
+
+.tl-font-bilingual {
+  font-family: var(--tl-font-active);
+  line-height: var(--tl-leading-active-base);
+}
+
+.tl-bn-safe {
+  font-family: var(--tl-font-sans-bn), var(--tl-font-sans-en);
+  line-height: var(--tl-leading-bn-min);
+}
+
+.tl-touch-target {
+  min-width: var(--tl-touch-target-min);
+  min-height: var(--tl-touch-target-min);
+}

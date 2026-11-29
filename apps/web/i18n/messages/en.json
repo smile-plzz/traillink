@@ -1,0 +1,508 @@
+{
+  "common": {
+    "app": {
+      "name": "TrailLink",
+      "tagline": "Community trekking intelligence & verified access notices for Bandarban"
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "edit": "Edit",
+      "delete": "Delete",
+      "remove": "Remove",
+      "retry": "Retry",
+      "close": "Close",
+      "back": "Back",
+      "share": "Share",
+      "copied_link": "Link copied",
+      "load_more": "Load more",
+      "clear_all": "Clear all",
+      "view_all": "View all"
+    },
+    "language": {
+      "switch_label": "Language",
+      "en_name": "English",
+      "bn_name": "বাংলা",
+      "current_locale_aria": "Switch interface language between English and Bangla"
+    },
+    "timestamps": {
+      "observed_at": "Observed",
+      "verified_at": "Verified",
+      "last_synced_at": "Last synced",
+      "effective_from": "Effective from",
+      "effective_until": "Valid until",
+      "updated_at": "Updated",
+      "never_synced": "Not yet synced"
+    },
+    "roles": {
+      "public": "Public Visitor",
+      "trekker": "Trekker",
+      "organiser": "Trekking Organiser",
+      "provider": "Local Provider",
+      "admin": "Administrator"
+    },
+    "tiers": {
+      "L0": "L0 Public Visitor",
+      "L1": "L1 Contributor",
+      "L2": "L2 Trusted Contributor",
+      "L3": "L3 Verified Provider",
+      "L4": "L4 Authorised Notice Verifier"
+    },
+    "trust": {
+      "officially_verified": "Officially Verified (L4)",
+      "locally_confirmed": "Locally Confirmed (Provider / L3)",
+      "recent_visitor_report": "Recent Visitor Report",
+      "community_corroborated": "Community Corroborated",
+      "unverified": "Unverified",
+      "outdated": "Outdated — Needs Update",
+      "disputed": "Disputed — Conflicting Reports",
+      "cached_not_live": "Cached Offline Notice — Verify Locally Before Travel",
+      "route_not_permission": "A mapped route or pin is not entry permission or a guarantee of safety.",
+      "source_label": "Source",
+      "author_tier_label": "Tier",
+      "stale_badge": "Needs update"
+    },
+    "units": {
+      "km": "km",
+      "m": "m",
+      "hours": "hrs",
+      "mb": "MB",
+      "posts_count": "posts"
+    }
+  },
+  "nav": {
+    "explore": "Explore",
+    "map": "Map",
+    "offline_saved": "Offline",
+    "contribute": "Contribute",
+    "account": "Account",
+    "admin_moderation": "Admin",
+    "sign_in": "Sign In",
+    "sign_out": "Sign Out",
+    "skip_to_content": "Skip to main content",
+    "offline_indicator_pill": "Offline Mode",
+    "queue_badge_count": "Pending sync"
+  },
+  "explore": {
+    "title": "Explore Bandarban Destinations",
+    "subtitle": "Check L4 official access notices, para accommodation availability, routes, and field reports before you trek.",
+    "search": {
+      "placeholder": "Search Bandarban places (e.g. Keokradong, বগালেক, Baklai Para)...",
+      "clear": "Clear search",
+      "no_results": "No canonical destinations match your filters.",
+      "matched_via_alias": "Matched alias: {alias}",
+      "result_count": "{count} destinations"
+    },
+    "filters": {
+      "upazila": "Upazila",
+      "all_upazilas": "All Upazilas",
+      "difficulty": "Difficulty",
+      "access_status": "Access Status",
+      "permit_required": "Permit Required",
+      "has_accommodation": "Para Stays Available",
+      "apply": "Apply Filters",
+      "reset": "Reset",
+      "search_this_area": "Search this area"
+    },
+    "view_toggle": {
+      "list": "List",
+      "map": "Map"
+    },
+    "card": {
+      "view_details": "View Details",
+      "elevation": "Elevation",
+      "routes_count": "Routes",
+      "saved_offline_badge": "Saved Offline"
+    }
+  },
+  "destination": {
+    "sections": {
+      "official_notice": "Official Access Notice",
+      "overview": "Overview",
+      "routes": "Trekking Routes",
+      "availability": "Para Stays & Dual-Source Availability",
+      "community_posts": "Community Field Reports",
+      "media_gallery": "Field Photos"
+    },
+    "hierarchy": {
+      "district_label": "District",
+      "upazila_label": "Upazila",
+      "union_label": "Area / Union",
+      "coordinates_label": "Coordinates",
+      "elevation_label": "Elevation"
+    },
+    "actions": {
+      "write_post": "Write Field Report",
+      "suggest_geo_edit": "Suggest Map / Name Correction",
+      "save_offline": "Save for Offline",
+      "saved_offline": "Saved Offline",
+      "share_destination": "Share Destination"
+    },
+    "gates": {
+      "l0_can_browse_vote_save": "Anyone can browse, vote, and save offline packs without an account.",
+      "l1_required_for_post": "Sign in (free instant account) to publish field reports.",
+      "l1_required_for_geo_edit": "Sign in (free instant account) to suggest destination corrections.",
+      "sign_in_return_hint": "You will return directly to this destination after signing in."
+    },
+    "gallery": {
+      "empty": "No field photos published yet.",
+      "exif_stripped_note": "GPS & EXIF metadata stripped automatically for privacy.",
+      "photo_alt_template": "Field photo from {destination}"
+    }
+  },
+  "map": {
+    "title": "Bandarban Trail Map",
+    "disclaimer_banner": "A mapped route or pin is not entry permission or a guarantee of safety.",
+    "controls": {
+      "reset_bandarban_bounds": "Reset Bandarban View",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out",
+      "layers_button": "Layers",
+      "search_this_area": "Search this area"
+    },
+    "layers": {
+      "destinations": "Destinations & Paras",
+      "trail_routes": "Trail Routes",
+      "accommodations": "Para Stays",
+      "official_restrictions": "Official Restrictions"
+    },
+    "drawer": {
+      "open_destination": "Open Destination Page",
+      "official_status_label": "Official Access Status",
+      "elevation": "Elevation",
+      "close_drawer": "Close summary"
+    },
+    "attribution": {
+      "osm_credit": "Map data © OpenStreetMap contributors · TrailLink PMTiles"
+    },
+    "offline": {
+      "cached_tiles_only": "Offline mode: showing cached Bandarban tiles and saved pins.",
+      "uncached_area_fallback": "Base map tiles not cached for this zoom/area; showing saved pins and routes on coordinate grid.",
+      "tile_budget_warning": "Offline tile storage cap reached (50 MB budget)."
+    }
+  },
+  "routes": {
+    "title": "Routes",
+    "disclaimer_banner": "A mapped route or pin is not entry permission or a guarantee of safety.",
+    "source": {
+      "canonical_verified": "Curated Route",
+      "community_contributed": "Community Route"
+    },
+    "metrics": {
+      "distance_km": "Distance",
+      "elevation_gain_m": "Elevation Gain",
+      "estimated_duration_hr": "Estimated Duration",
+      "difficulty": "Difficulty",
+      "season_notes": "Seasonal Notes",
+      "static_summary_note": "Static route reference only — live GPS tracking and turn-by-turn navigation are not provided."
+    },
+    "difficulty_levels": {
+      "easy": "Easy",
+      "moderate": "Moderate",
+      "hard": "Hard",
+      "challenging": "Challenging"
+    },
+    "governing_notice": {
+      "title": "Governing Access Notice",
+      "view_full_notice": "Inspect Destination Notices"
+    },
+    "waypoints": {
+      "title": "Ordered Stops & Waypoints",
+      "trailhead": "Trailhead",
+      "water_source": "Water Source",
+      "para_stop": "Para Stop",
+      "ridge": "Ridge",
+      "landmark": "Landmark",
+      "viewpoint": "Viewpoint"
+    },
+    "proposal": {
+      "cta_l1_plus": "Propose Route",
+      "title": "Submit Community Route Proposal",
+      "upload_gpx_geojson": "Route GeoJSON / Waypoints",
+      "submit_for_review": "Submit for Admin Review",
+      "pending_review_notice": "Submitted routes stay in pending review until an administrator approves canonical publication.",
+      "l1_required_hint": "Sign in (instant L1 account) to propose a route."
+    }
+  },
+  "posts": {
+    "title": "Community Field Reports",
+    "compose_cta": "Add Report",
+    "empty": "No community reports yet for this destination.",
+    "categories": {
+      "trail_condition": "Trail Condition",
+      "water_weather": "Water & Weather",
+      "transport": "Transport",
+      "general_note": "General Note",
+      "sensitive_safety": "Sensitive Safety Report (Withheld Review)"
+    },
+    "form": {
+      "category_label": "Report Category",
+      "observed_at_label": "Date Observed on Trail",
+      "observed_at_help": "Enter when you personally saw this condition (must not be a future date).",
+      "language_label": "Report Language",
+      "body_label": "Field Observation",
+      "body_placeholder": "Describe trail condition, water availability, landslide, transport fares, or local notes...",
+      "photo_label": "Photos (max 3, <= 1.5 MB each)",
+      "photo_exif_privacy_note": "GPS location tags are stripped automatically before storage.",
+      "sensitive_checkbox_label": "This report mentions security operations or sensitive access restrictions (route privately for review).",
+      "security_prohibition_banner": "Safety Rule: Never post troop movements, patrol schedules, checkpoint staffing/layout, or bypass routes. Such reports are withheld automatically for moderator/L4 review.",
+      "submit": "Publish Report",
+      "save_offline_draft": "Save Draft Offline"
+    },
+    "card": {
+      "community_report_badge": "Community Report",
+      "observed_label": "Observed",
+      "posted_label": "Posted",
+      "edited_label": "Edited",
+      "flag_button": "Flag",
+      "edit_button": "Edit",
+      "retract_button": "Retract"
+    },
+    "language_badge": {
+      "original_bn": "বাংলা (Original)",
+      "original_en": "English (Original)",
+      "machine_translated_reserved": "Machine-translated — read original for safety decisions"
+    },
+    "states": {
+      "published": "Published",
+      "under_review": "Under Safety Review",
+      "withheld_review": "Withheld for Safety Review",
+      "flagged": "Flagged",
+      "restricted": "Sanitized Summary",
+      "redacted": "Sanitized Summary",
+      "hidden": "Hidden",
+      "removed": "Removed",
+      "restored": "Restored",
+      "deleted_by_author": "Retracted by Author",
+      "archived": "Archived"
+    },
+    "withheld": {
+      "author_confirmation_title": "Report Received — Held Privately for Review",
+      "author_confirmation_body": "Your submission triggered TrailLink's Section 7.4 safety policy and is hidden from public feeds while an L4 verifier or moderator reviews it.",
+      "sanitized_summary_badge": "Moderator-Sanitized Summary"
+    },
+    "flag_modal": {
+      "title": "Flag Community Report",
+      "reason_inaccurate": "Inaccurate or misleading",
+      "reason_outdated": "Outdated condition",
+      "reason_sensitive_security": "Contains tactical / security details",
+      "reason_spam_abuse": "Spam or abusive content",
+      "notes_label": "Details for moderators",
+      "submit_flag": "Submit Flag"
+    }
+  },
+  "voting": {
+    "helpful_confirm": "Helpful",
+    "outdated_flag": "Outdated",
+    "count_aria": "Vote count and toggle",
+    "already_voted": "Recorded",
+    "anonymous_allowed_hint": "Public voting enabled without login",
+    "integrity_breakdown": "{auth} signed-in · {anon} public",
+    "notice_isolation_note": "Public votes highlight helpful community reports and never change official access notices.",
+    "queued_offline": "Queued offline — will sync when online",
+    "frozen_moderated_item": "Voting is frozen while this item is under moderation or restricted.",
+    "rate_limited_notice": "Too many votes quickly — please wait before voting again."
+  },
+  "notices": {
+    "banner_title": "Official Access Notice",
+    "authority_badge": "Officially Verified (L4)",
+    "statuses": {
+      "open": "Open",
+      "restricted": "Restricted",
+      "permit_required": "Permit Required",
+      "closed": "Closed",
+      "seasonal_closure": "Seasonal Closure",
+      "unverified": "Unverified"
+    },
+    "fields": {
+      "summary": "Official Summary",
+      "clearance_notes": "Permit & Clearance Guidance",
+      "source_reference": "Source Reference",
+      "verified_by": "Verified By",
+      "verified_at": "Verified At",
+      "effective_from": "Effective From",
+      "effective_until": "Effective Until"
+    },
+    "lifecycle": {
+      "needs_reverification_banner": "This official notice has passed its review/expiry date and needs L4 re-verification. Verify locally before travel.",
+      "superseded_history_title": "Notice Version History",
+      "previous_version_label": "Archived prior notice"
+    },
+    "offline": {
+      "cached_warning_banner": "Cached Offline Notice — Verify Locally Before Travel"
+    },
+    "alert": {
+      "flag_outdated_cta": "Report Access Change",
+      "modal_title": "Flag Potential Access Change for L4 Review",
+      "reason_label": "What changed on the ground?",
+      "submit_alert": "Send Alert to L4 Queue",
+      "queued_for_l4_note": "This alert goes to L4 verifiers and does not alter the official notice until verified."
+    },
+    "l4_author": {
+      "form_title": "Publish Official Access Notice (L4 Only)",
+      "both_languages_required": "Both English and Bangla summaries are required for official notices.",
+      "non_tactical_policy_note": "Include only public administrative status and permit rules; never include tactical or checkpoint staffing details.",
+      "publish_notice": "Publish Official Notice"
+    }
+  },
+  "availability": {
+    "section_title": "Para Stays & Dual-Source Availability",
+    "no_booking_notice": "Information only — TrailLink does not support bookings or payments.",
+    "panels": {
+      "provider_title": "Provider Update",
+      "provider_subtitle": "Verified Local Host (L3)",
+      "visitor_title": "Visitor Report",
+      "visitor_subtitle": "Trekker Observation (L1+)"
+    },
+    "statuses": {
+      "available": "Available",
+      "limited": "Limited Space",
+      "full": "Full",
+      "closed": "Closed",
+      "unknown": "Unknown"
+    },
+    "fields": {
+      "capacity": "Capacity",
+      "facilities": "Facilities",
+      "contact_guidance": "Contact & Arrival Guidance",
+      "observed_at": "Observed",
+      "note": "Notes"
+    },
+    "freshness": {
+      "fresh": "Recent",
+      "aging": "Aging — verify soon",
+      "stale_needs_update": "Stale — needs update"
+    },
+    "discrepancy": {
+      "conflict_banner": "Provider update and recent visitor report differ — compare observed dates below."
+    },
+    "history": {
+      "view_history": "View Append-Only History",
+      "append_only_note": "Every update is preserved chronologically; older reports are never overwritten."
+    },
+    "submit": {
+      "provider_update_cta": "Post Provider Availability (L3)",
+      "visitor_report_cta": "Report Observed Availability",
+      "l3_ownership_required": "Requires L3 verification linked to this para accommodation."
+    }
+  },
+  "auth": {
+    "sign_in_title": "Sign in to TrailLink",
+    "sign_up_title": "Create Free TrailLink Account",
+    "email_or_phone_label": "Email address",
+    "send_otp": "Continue",
+    "verify_otp": "Complete Sign In",
+    "otp_sent_note": "Instant L1 contributor access upon sign-up — no admin approval required for trekkers.",
+    "role_selection": {
+      "title": "Account Type",
+      "trekker_desc": "Post field reports, visitor availability, map suggestions, and route proposals.",
+      "organiser_desc": "Same trekker intelligence capabilities in Release 1 MVP (expedition tools deferred).",
+      "provider_desc": "Para homestay or local host (requires admin L3 approval to update linked provider stays)."
+    },
+    "verification": {
+      "current_tier": "Current Verification Tier",
+      "apply_l2": "Optional Trusted Contributor Badge",
+      "apply_l3": "Apply for L3 Local Provider Approval",
+      "l4_admin_only_note": "L4 Authorised Notice Verifiers are appointed strictly by administrators.",
+      "evidence_label": "Affiliation / Para details (no government ID required)",
+      "pending_review": "Pending Admin Review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "session": {
+      "expired_title": "Session expired",
+      "expired_sync_preserved": "Your offline drafts stay safely queued locally until you sign back in."
+    }
+  },
+  "offline": {
+    "banner": {
+      "you_are_offline": "You are offline",
+      "viewing_cached_snapshot": "Showing locally saved destination snapshot.",
+      "warning_text": "Cached Offline Notice — Verify Locally Before Travel"
+    },
+    "pack": {
+      "save_for_offline": "Save Destination Offline",
+      "downloading_progress": "Downloading offline pack...",
+      "saved_ready": "Saved Offline",
+      "update_saved_pack": "Refresh Saved Pack",
+      "remove_offline_data": "Remove Offline Data",
+      "remove_confirm": "Delete cached destination data and map tiles for this destination?",
+      "storage_used": "Offline Storage Used",
+      "tile_budget_exceeded": "Offline tile storage cap reached (50 MB limit)."
+    },
+    "queue": {
+      "drawer_title": "Offline Draft & Sync Queue",
+      "empty": "No pending offline submissions.",
+      "sync_now": "Sync Now",
+      "status_queued": "Queued",
+      "status_syncing": "Syncing",
+      "status_synced": "Synced",
+      "status_failed": "Needs Attention",
+      "status_failed_auth": "Sign In Required to Sync",
+      "idempotent_retry_note": "Protected by idempotency key — retries never create duplicates.",
+      "post_withheld_after_sync": "Submitted and routed privately for Section 7.4 safety review."
+    },
+    "language_offline_ready": "Both English and Bangla UI dictionaries are cached offline."
+  },
+  "admin": {
+    "nav_title": "Moderation & Governance",
+    "tabs": {
+      "moderation": "Post Moderation",
+      "withheld_sensitive": "7.4 Withheld Queue",
+      "geo_suggestions": "Geo Suggestions",
+      "route_proposals": "Route Proposals",
+      "notice_alerts": "Access Alerts & L4",
+      "verifications": "L3 / L4 Verifications",
+      "audit_log": "Audit Log"
+    },
+    "moderation": {
+      "hide_post": "Hide Post",
+      "mark_disputed": "Mark Disputed",
+      "restore_post": "Restore Post",
+      "reject_sensitive": "Reject & Purge in 30d",
+      "publish_sanitized_summary": "Publish Sanitized Summary",
+      "raw_body_restricted_warning": "Raw tactical text is strictly restricted to admin/L4 reviewers."
+    },
+    "geo": {
+      "current_canonical": "Current Canonical Record",
+      "proposed_change": "Proposed Community Suggestion",
+      "approve_merge": "Approve & Merge",
+      "reject_suggestion": "Reject Suggestion",
+      "decision_rationale_required": "Decision rationale required"
+    },
+    "routes": {
+      "approve_route": "Approve Route",
+      "reject_route": "Reject Route"
+    },
+    "verifications": {
+      "grant_l2": "Grant L2 Badge",
+      "grant_l3": "Approve L3 Provider",
+      "grant_l4": "Appoint L4 Notice Verifier",
+      "revoke_tier": "Revoke Tier",
+      "reason_required": "Audit reason is required"
+    }
+  },
+  "errors": {
+    "http": {
+      "401_unauthorized": "Please sign in to perform this action.",
+      "403_forbidden_tier": "Your account role or verification tier does not permit this action.",
+      "403_l4_only_notice": "Only L4 Authorised Notice Verifiers can publish or update official access notices.",
+      "404_not_found": "Requested record was not found.",
+      "409_frozen_item": "Conflict or frozen item — cannot apply update.",
+      "422_validation_failed": "Please check the required fields and try again.",
+      "422_future_observed_at": "Observation date cannot be in the future.",
+      "422_out_of_bandarban_bounds": "Coordinates must fall within the Bandarban corridor.",
+      "422_invalid_gpx_or_xss": "Invalid or unsafe route geometry payload.",
+      "429_rate_limited_retry": "Rate limit reached. Please wait before retrying.",
+      "500_unexpected": "Unexpected server error. Please try again."
+    },
+    "client": {
+      "network_offline": "No network connection — saved locally if supported.",
+      "storage_quota_exceeded": "Offline storage budget exceeded.",
+      "image_too_large": "Image exceeds 1.5 MB compressed upload limit.",
+      "unsupported_mime_type": "Only JPEG, PNG, and WebP images are supported.",
+      "required_field": "This field is required."
+    }
+  }
+}

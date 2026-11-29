@@ -528,6 +528,78 @@
         "upazila_slug": "alikadam",
         "alternate_spellings": ["Alikadam-Thanchi Road Pass"],
         "transliterations": ["dim pahar", "dimpahar"]
+      },
+      {
+        "slug": "sherkor-para",
+        "en": "Sherkor Para",
+        "bn": "শেরকর পাড়া",
+        "type": "para",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Sherkorpara", "Sherkhar Para"],
+        "transliterations": [
+          "sherkor para",
+          "sherkorpara",
+          "sherkhar para",
+          "sherkharpara",
+          "sherkor"
+        ]
+      },
+      {
+        "slug": "sunsowang-para",
+        "en": "Sunsowang Para",
+        "bn": "সুনসং পাড়া",
+        "type": "para",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Sunsang Para", "Sun Song Para", "Shunshong Para"],
+        "transliterations": [
+          "sunsowang para",
+          "sunsowangpara",
+          "sunsang para",
+          "sun song para",
+          "shunshong para",
+          "sunsang",
+          "shunshong"
+        ]
+      },
+      {
+        "slug": "darjeeling-para",
+        "en": "Darjeeling Para",
+        "bn": "দার্জিলিং পাড়া",
+        "type": "para",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Darjeelingpara", "Darjiling Para"],
+        "transliterations": [
+          "darjeeling para",
+          "darjeelingpara",
+          "darjiling para",
+          "darjilingpara",
+          "darjeeling"
+        ]
+      },
+      {
+        "slug": "ruma-bazar",
+        "en": "Ruma Bazar",
+        "bn": "রুমা বাজার",
+        "type": "admin_hub",
+        "upazila_slug": "ruma",
+        "alternate_spellings": ["Ruma", "Ruma Sadar"],
+        "transliterations": ["ruma bazar", "rumabazar", "ruma", "ruma sadar", "rooma bazar"]
+      },
+      {
+        "slug": "thanchi-bazar",
+        "en": "Thanchi Bazar",
+        "bn": "থানচি বাজার",
+        "type": "admin_hub",
+        "upazila_slug": "thanchi",
+        "alternate_spellings": ["Thanchi", "Thanchi Sadar", "Thanchi Ghat"],
+        "transliterations": [
+          "thanchi bazar",
+          "thanchibazar",
+          "thanchi",
+          "thanchi sadar",
+          "thanchi ghat",
+          "thanci bazar"
+        ]
       }
     ]
   }

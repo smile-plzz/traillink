@@ -33,3 +33,9 @@
   - `A12` aligned `flagged` voting freeze in `docs/policy/trust-policy.md` §4.1.
   - `A3` resolved all schema blockers (`B-01`–`B-03`, `G-01`–`G-02`, `H-01`, `M-02`, `M-04`) in `db/schema-logical.sql`.
 - **Status:** Paused at **Gate G1 (HUMAN)** for owner approval before Wave 2 begins.
+
+## 2026-11-27 11:08 (+06:00) — Gate G1 Approved & Wave 2 Batch A Dispatched (A0)
+
+- **Gate G1 Approved:** Incorporated `/grill-me` decisions (`L1+` instant onboarding including routes, `L3`/`L4` admin-gated, single-admin `L4` bootstrap, 30d tactical purge, PG atomic rate limits + Turnstile, self-hosted Bandarban PMTiles, 21 seeded destinations, 3-photo/20-sync caps, dual-mode local+Supabase runtime).
+- **Wave 1 Contract Updates:** `A1`, `A2`, `A5`, `A12`, `A14` updated and verified `fr-register.md`, `permission-matrix.md`, `openapi.json`, `ADR-001/002`, `trust-policy.md`, and `glossary-core.json`.
+- **Wave 2 Batch A Dispatched (parallel):** `T-201` (A18), `T-202` + `T-203` (A3), `T-206` (A6), `T-207` (A14), `T-208` (A8).
