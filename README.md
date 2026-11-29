@@ -33,7 +33,22 @@ Remote trekkers and expedition organisers lack a single, trustworthy place to ch
 /docs/handoffs     Task handoff notes (<task-id>.md)
 ```
 
+## Quick Start (Local Development & Verification)
+
+```bash
+npm install
+npm run db:verify
+npm run contracts:validate
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+npm run dev
+```
+
+When Supabase environment variables (`.env.example`) are unset, `apps/web` uses the pre-seeded Bandarban local repository store (`TRAILLINK_MEMORY_STORE=1` for isolated tests or `.traillink-local-db.json` in dev).
+
 ## Development Status
 
-- **Current Phase:** Wave 0 (Setup) & Wave 1 (Contracts) toward **Gate G1**.
-- See [task-board.md](docs/plan/task-board.md) and [dev-log.md](dev-log.md) for live progress.
+- **Current Phase:** **Waves 0–5 Complete — Ready for Gate G2 (Human Review)** ([gate-g2-readiness.md](docs/plan/gate-g2-readiness.md)).
+- See [task-board.md](docs/plan/task-board.md), [dev-log.md](dev-log.md), and [CHANGELOG.md](CHANGELOG.md) for full details.

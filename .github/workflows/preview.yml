@@ -1,0 +1,26 @@
+name: Preview & Staging Deploy
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment (staging only; production requires Gate G2 approval)'
+        required: true
+        default: 'staging'
+
+jobs:
+  preview-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Vercel Preview Notice
+        run: echo "Preview deployment ready when VERCEL_TOKEN is configured. Production requires Gate G2 human approval."

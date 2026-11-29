@@ -4,17 +4,25 @@
   "private": true,
   "description": "TrailLink — bilingual (Bangla & English), offline-first PWA for trekking intelligence in Bandarban, Bangladesh",
   "type": "module",
+  "workspaces": [
+    "apps/web"
+  ],
   "engines": {
     "node": ">=22.0.0",
     "npm": ">=10.0.0"
   },
   "scripts": {
+    "dev": "npm --workspace @traillink/web run dev",
+    "build": "npm --workspace @traillink/web run build",
+    "start": "npm --workspace @traillink/web run start",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "node infra/scripts/typecheck.mjs",
     "test": "node infra/scripts/run-tests.mjs",
-    "contracts:validate": "node infra/scripts/validate-contracts.mjs"
+    "test:e2e": "npm --workspace @traillink/web run test:e2e",
+    "contracts:validate": "node infra/scripts/validate-contracts.mjs",
+    "db:verify": "node db/verify-schema.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",

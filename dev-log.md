@@ -39,3 +39,12 @@
 - **Gate G1 Approved:** Incorporated `/grill-me` decisions (`L1+` instant onboarding including routes, `L3`/`L4` admin-gated, single-admin `L4` bootstrap, 30d tactical purge, PG atomic rate limits + Turnstile, self-hosted Bandarban PMTiles, 21 seeded destinations, 3-photo/20-sync caps, dual-mode local+Supabase runtime).
 - **Wave 1 Contract Updates:** `A1`, `A2`, `A5`, `A12`, `A14` updated and verified `fr-register.md`, `permission-matrix.md`, `openapi.json`, `ADR-001/002`, `trust-policy.md`, and `glossary-core.json`.
 - **Wave 2 Batch A Dispatched (parallel):** `T-201` (A18), `T-202` + `T-203` (A3), `T-206` (A6), `T-207` (A14), `T-208` (A8).
+
+## 2026-11-29 10:04 (+06:00) — Waves 2–5 Build, Hardening & Full Verification Complete (A0)
+
+- **Built & Integrated:**
+  - `db/migrations/0001`–`0003` + `db/seed/0001_bandarban_seed.sql` + `db/seed/bandarban-seed.json` (28 tables, RLS on all tables, 7 `security_invoker` views, PG atomic rate limits, 30d purge, 7 Bandarban upazilas, 21 canonical destinations).
+  - `apps/web`: Next.js 15 PWA (`AppShell`, `Explore`, flagship `DestinationDetail`, `MapCanvas` + PMTiles abstraction, `RouteDetail`, `Contribute`, `Offline` IndexedDB + `sw.js`, `Provider` L3 portal, `Admin` + L4 Notice Verifier console, `Auth` L0–L4, `Voting`, `Posts` + EXIF stripping + Section 7.4 classifier, `en`/`bn` i18n + transliteration, and all `/api/v1/*` routes).
+  - `tests/`: Unit (`11`), API Guardrail & Must-Pass Integration (`7`), and Playwright Chrome E2E (`2` full user-journey specs).
+- **Fixed during E2E:** Corrected `Asia/Dhaka` (`UTC+06:00`) local date handling in `PostComposerModal` & `DestinationDetailClient` so today's date never triggers false `422 FUTURE_OBSERVED_AT`.
+- **Gate G2 Readiness:** Documented in `docs/plan/gate-g2-readiness.md`.

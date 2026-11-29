@@ -160,19 +160,34 @@ check('All 6 live DB lookup helpers are SECURITY DEFINER with safe search_path',
       `CREATE\\s+OR\\s+REPLACE\\s+FUNCTION\\s+public\\.${fnName}\\b[\\s\\S]*?SECURITY\\s+DEFINER[\\s\\S]*?SET\\s+search_path\\s*=\\s*public,\\s*pg_temp`,
       'i',
     );
-    assert.match(sql0002, fnRegex, `Helper public.${fnName} missing SECURITY DEFINER / search_path`);
+    assert.match(
+      sql0002,
+      fnRegex,
+      `Helper public.${fnName} missing SECURITY DEFINER / search_path`,
+    );
   }
 });
 
 // 5. Zero raw IP / PII columns on voting tables
 check('Zero raw IP or PII columns exist on votes, vote_identities, vote_anomaly_events', () => {
-  const forbiddenCols = ['ip', 'ip_address', 'client_ip', 'remote_addr', 'user_agent', 'email', 'phone'];
+  const forbiddenCols = [
+    'ip',
+    'ip_address',
+    'client_ip',
+    'remote_addr',
+    'user_agent',
+    'email',
+    'phone',
+  ];
   for (const tbl of ['vote_identities', 'votes', 'vote_anomaly_events']) {
     const body = extractTableBody(sql0001, tbl);
     const colLines = body
       .split('\n')
       .map((line) => line.trim())
-      .filter((line) => line && !line.startsWith('--') && !line.startsWith('CHECK') && !line.startsWith('UNIQUE'));
+      .filter(
+        (line) =>
+          line && !line.startsWith('--') && !line.startsWith('CHECK') && !line.startsWith('UNIQUE'),
+      );
     for (const line of colLines) {
       const colName = line.split(/\s+/)[0]?.toLowerCase();
       assert.ok(
@@ -237,27 +252,45 @@ check('Append-only triggers and REVOKE/RLS protect immutable ledgers', () => {
     );
     assert.doesNotMatch(
       sql0002,
-      new RegExp(`CREATE\\s+POLICY\\s+\\w+\\s+ON\\s+public\\.${tbl}\\s+FOR\\s+(UPDATE|DELETE)\\b`, 'i'),
+      new RegExp(
+        `CREATE\\s+POLICY\\s+\\w+\\s+ON\\s+public\\.${tbl}\\s+FOR\\s+(UPDATE|DELETE)\\b`,
+        'i',
+      ),
       `Append-only table public.${tbl} must NOT define UPDATE or DELETE RLS policies`,
     );
   }
 });
 
 // 8. L4 appointment & access_notices invariants
-check('L4 appointment trigger supports single-admin bootstrap and blocks non-L4 access_notices writes', () => {
-  assert.match(sql0001, /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.enforce_l4_admin_appointment/i);
-  assert.match(sql0001, /v_active_admin_count\s*>\s*1\s+AND\s+NEW\.reviewed_by\s*=\s*NEW\.user_id/i);
-  assert.match(sql0001, /CHECK\s*\(\s*verifier_tier_snapshot\s*=\s*'L4'\s*\)/i);
+check(
+  'L4 appointment trigger supports single-admin bootstrap and blocks non-L4 access_notices writes',
+  () => {
+    assert.match(
+      sql0001,
+      /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.enforce_l4_admin_appointment/i,
+    );
+    assert.match(
+      sql0001,
+      /v_active_admin_count\s*>\s*1\s+AND\s+NEW\.reviewed_by\s*=\s*NEW\.user_id/i,
+    );
+    assert.match(sql0001, /CHECK\s*\(\s*verifier_tier_snapshot\s*=\s*'L4'\s*\)/i);
 
-  const noticeInsertPolicy = extractPolicyBlock(sql0002, 'access_notices_insert_l4_only');
-  assert.match(noticeInsertPolicy, /public\.auth_is_l4_verifier\(\)/i);
-  assert.doesNotMatch(noticeInsertPolicy, /public\.auth_is_admin\(\)/i);
-});
+    const noticeInsertPolicy = extractPolicyBlock(sql0002, 'access_notices_insert_l4_only');
+    assert.match(noticeInsertPolicy, /public\.auth_is_l4_verifier\(\)/i);
+    assert.doesNotMatch(noticeInsertPolicy, /public\.auth_is_admin\(\)/i);
+  },
+);
 
 // 9. L1+ route creation alignment & G-03 no openness columns on routes
 check('L1+ route creation alignment and G-03 route openness exclusion hold', () => {
   const routesBody = extractTableBody(sql0001, 'routes');
-  for (const forbidden of ['is_open', 'open_status', 'access_status', 'official_access_status', 'restriction_type']) {
+  for (const forbidden of [
+    'is_open',
+    'open_status',
+    'access_status',
+    'official_access_status',
+    'restriction_type',
+  ]) {
     assert.doesNotMatch(
       routesBody,
       new RegExp(`\\b${forbidden}\\b`, 'i'),
@@ -274,13 +307,19 @@ check('L1+ route creation alignment and G-03 route openness exclusion hold', () 
 
 // 10. Section 7.4 isolation, geo_suggestions privacy, and media EXIF/bucket guardrails
 check('Section 7.4 withheld posts, screenings, geo_suggestions, and media guardrails hold', () => {
-  const screeningsSelect = extractPolicyBlock(sql0002, 'post_sensitivity_screenings_select_admin_or_l4');
+  const screeningsSelect = extractPolicyBlock(
+    sql0002,
+    'post_sensitivity_screenings_select_admin_or_l4',
+  );
   assert.match(screeningsSelect, /auth_is_admin\(\)/i);
   assert.match(screeningsSelect, /auth_is_l4_verifier\(\)/i);
   assert.doesNotMatch(screeningsSelect, /author_id/i);
 
   const postsSelect = extractPolicyBlock(sql0002, 'posts_select_isolation');
-  assert.match(postsSelect, /moderation_status\s+IN\s*\(\s*'published',\s*'flagged',\s*'restricted'\s*\)/i);
+  assert.match(
+    postsSelect,
+    /moderation_status\s+IN\s*\(\s*'published',\s*'flagged',\s*'restricted'\s*\)/i,
+  );
   assert.doesNotMatch(postsSelect, /'withheld_review'/i);
   assert.doesNotMatch(postsSelect, /'under_review'/i);
 
@@ -291,17 +330,29 @@ check('Section 7.4 withheld posts, screenings, geo_suggestions, and media guardr
   const mediaBody = extractTableBody(sql0001, 'media');
   assert.match(mediaBody, /exif_stripped_at/i);
   assert.match(mediaBody, /exif_gps_verified_absent/i);
-  assert.match(mediaBody, /storage_bucket\s+IN\s*\(\s*'public-media',\s*'private-quarantine'\s*\)/i);
+  assert.match(
+    mediaBody,
+    /storage_bucket\s+IN\s*\(\s*'public-media',\s*'private-quarantine'\s*\)/i,
+  );
   assert.doesNotMatch(mediaBody, /'verification_evidence'/i);
 });
 
 // 11. Migration 0003 atomic rate limits & 30-day retention purges
 check('Migration 0003 defines atomic rate-limit RPC and 30-day purge functions', () => {
-  assert.match(sql0003, /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.consume_rate_limit_bucket\s*\(/i);
+  assert.match(
+    sql0003,
+    /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.consume_rate_limit_bucket\s*\(/i,
+  );
   assert.match(sql0003, /ON\s+CONFLICT\s*\(\s*bucket_key\s*\)\s*DO\s+UPDATE/i);
-  assert.match(sql0003, /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.purge_expired_vote_anomalies\s*\(/i);
+  assert.match(
+    sql0003,
+    /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.purge_expired_vote_anomalies\s*\(/i,
+  );
   assert.match(sql0003, /DELETE\s+FROM\s+public\.vote_anomaly_events/i);
-  assert.match(sql0003, /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.purge_expired_rejected_withheld_posts\s*\(/i);
+  assert.match(
+    sql0003,
+    /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.purge_expired_rejected_withheld_posts\s*\(/i,
+  );
   assert.match(sql0003, /\[PURGED_SECTION_7_4_30D\]/);
 });
 

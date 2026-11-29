@@ -1,0 +1,32 @@
+@import '../../../design/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--tl-bg-canvas, #f8faf9);
+  color: var(--tl-text-primary, #0f172a);
+  font-family:
+    'Noto Sans Bengali',
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang='bn'] body,
+[lang='bn'] {
+  line-height: 1.68;
+}
+
+/* Minimum 44x44px touch target utility for mobile trekking usability */
+.tl-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}

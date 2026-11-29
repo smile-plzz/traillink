@@ -39,10 +39,11 @@ test-results/
 blob-report/
 playwright/.cache/
 
-# Supabase local state
+# Supabase & local runtime state
 .supabase/
 supabase/.branches/
 supabase/.temp/
+.traillink-local-db.json
 
 # OS & Editor files
 .DS_Store

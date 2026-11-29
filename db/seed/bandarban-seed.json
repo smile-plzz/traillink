@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0.0",
+  "region": "Bandarban District, Chattogram Division, Bangladesh",
+  "source": "TrailLink Curated Seed (Gate G1 Approved — Zero tactical/security locations)",
+  "division": {
+    "id": "10000000-0000-4000-8000-000000000001",
+    "slug": "chattogram",
+    "name_en": "Chattogram Division",
+    "name_bn": "চট্টগ্রাম বিভাগ"
+  },
+  "district": {
+    "id": "10000000-0000-4000-8000-000000000002",
+    "slug": "bandarban",
+    "name_en": "Bandarban District",
+    "name_bn": "বান্দরবান জেলা"
+  },
+  "upazilas": [
+    {
+      "id": "10000000-0000-4000-8000-000000000101",
+      "slug": "bandarban-sadar",
+      "name_en": "Bandarban Sadar",
+      "name_bn": "বান্দরবান সদর"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000102",
+      "slug": "ruma",
+      "name_en": "Ruma",
+      "name_bn": "রুমা"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000103",
+      "slug": "thanchi",
+      "name_en": "Thanchi",
+      "name_bn": "থানচি"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000104",
+      "slug": "rowangchhari",
+      "name_en": "Rowangchhari",
+      "name_bn": "রোয়াংছড়ি"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000105",
+      "slug": "lama",
+      "name_en": "Lama",
+      "name_bn": "লামা"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000106",
+      "slug": "alikadam",
+      "name_en": "Alikadam",
+      "name_bn": "আলীকদম"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000107",
+      "slug": "naikhongchhari",
+      "name_en": "Naikhongchhari",
+      "name_bn": "নাইক্ষ্যংছড়ি"
+    }
+  ],
+  "destinations": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "slug": "baklai-para",
+      "name_en": "Baklai Para",
+      "name_bn": "বাকলাই পাড়া",
+      "destination_type": "para",
+      "upazila_slug": "thanchi",
+      "lat": 21.8425,
+      "lng": 92.5198,
+      "elevation_m": 640,
+      "difficulty": "challenging",
+      "description_en": "Remote hill para along the Thanchi–Tajingdong–Keokradong corridor where stays and transit may require current administrative clearance.",
+      "description_bn": "থানচি–তাজিংডং–কেওক্রাডং করিডোরের দুর্গম পাহাড়ি পাড়া; এখানে রাত্রিযাপন ও যাতায়াতের জন্য সাম্প্রতিক প্রশাসনিক অনুমতির অবস্থা যাচাই করা জরুরি।",
+      "aliases": [
+        { "value": "Boklai Para", "kind": "alternate_spelling", "weight": 0.95 },
+        { "value": "Baklai", "kind": "abbreviated", "weight": 0.85 },
+        { "value": "Boklai", "kind": "transliteration", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "slug": "keokradong",
+      "name_en": "Keokradong",
+      "name_bn": "কেওক্রাডং",
+      "destination_type": "peak",
+      "upazila_slug": "ruma",
+      "lat": 21.9502,
+      "lng": 92.5145,
+      "elevation_m": 986,
+      "difficulty": "hard",
+      "description_en": "Iconic Bandarban mountain peak accessible via Ruma–Boga Lake–Darjeeling Para or Thanchi corridor routes.",
+      "description_bn": "রুমা–বগা লেক–দার্জিলিং পাড়া বা থানচি রুট দিয়ে পৌঁছানো যায় এমন বান্দরবানের অন্যতম পরিচিত পর্বতশৃঙ্গ।",
+      "aliases": [
+        { "value": "Kewkradong", "kind": "alternate_spelling", "weight": 0.95 },
+        { "value": "Keokradong Peak", "kind": "alternate_spelling", "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "slug": "boga-lake",
+      "name_en": "Boga Lake",
+      "name_bn": "বগা লেক",
+      "destination_type": "lake",
+      "upazila_slug": "ruma",
+      "lat": 21.9794,
+      "lng": 92.4694,
+      "elevation_m": 380,
+      "difficulty": "moderate",
+      "description_en": "High-altitude natural lake in Ruma Upazila serving as a primary staging point for Keokradong and Darjeeling Para.",
+      "description_bn": "রুমা উপজেলার উচ্চভূমির প্রাকৃতিক হ্রদ, যা কেওক্রাডং ও দার্জিলিং পাড়া যাত্রার প্রধান বিরতিস্থল।",
+      "aliases": [
+        { "value": "Bogakain Lake", "kind": "historic_name", "weight": 0.9 },
+        { "value": "Bogalake", "kind": "transliteration", "weight": 0.9 },
+        { "value": "Baga Lake", "kind": "alternate_spelling", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000004",
+      "slug": "tajingdong",
+      "name_en": "Tajingdong (Bijoy)",
+      "name_bn": "তাজিংডং (বিজয়)",
+      "destination_type": "peak",
+      "upazila_slug": "ruma",
+      "lat": 21.8834,
+      "lng": 92.5361,
+      "elevation_m": 1280,
+      "difficulty": "challenging",
+      "description_en": "Officially recognized highest peak in Bangladesh, situated along the Ruma–Sherkor Para–Thanchi ridge.",
+      "description_bn": "রুমা–শেরকর পাড়া–থানচি রিজ সংলগ্ন বাংলাদেশের অন্যতম সর্বোচ্চ পর্বতশৃঙ্গ।",
+      "aliases": [
+        { "value": "Tazingdong", "kind": "alternate_spelling", "weight": 0.95 },
+        { "value": "Bijoy Peak", "kind": "historic_name", "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000005",
+      "slug": "boarding-para",
+      "name_en": "Boarding Para",
+      "name_bn": "বোর্ডিং পাড়া",
+      "destination_type": "para",
+      "upazila_slug": "thanchi",
+      "lat": 21.8165,
+      "lng": 92.5018,
+      "elevation_m": 580,
+      "difficulty": "hard",
+      "description_en": "Bawm community para in Thanchi Upazila commonly used as an overnight stop between Thanchi, Baklai Para, and Sherkor Para.",
+      "description_bn": "থানচি উপজেলার বম অধ্যুষিত পাহাড়ি পাড়া, যা থানচি, বাকলাই পাড়া ও শেরকর পাড়ার মাঝে রাত্রিযাপনের স্থান।",
+      "aliases": [
+        { "value": "Boparding Para", "kind": "transliteration", "weight": 0.9 },
+        { "value": "Boparding", "kind": "transliteration", "weight": 0.85 },
+        { "value": "Boardinghpara", "kind": "transliteration", "weight": 0.9 },
+        { "value": "Bording Para", "kind": "alternate_spelling", "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000006",
+      "slug": "sherkor-para",
+      "name_en": "Sherkor Para",
+      "name_bn": "শেরকর পাড়া",
+      "destination_type": "para",
+      "upazila_slug": "ruma",
+      "lat": 21.8742,
+      "lng": 92.5194,
+      "elevation_m": 790,
+      "difficulty": "hard",
+      "description_en": "High ridge village and key basecamp for ascending Tajingdong along the Ruma–Thanchi ridge.",
+      "description_bn": "তাজিংডং আরোহণের জন্য অন্যতম প্রধান উচ্চ রিজ পাড়া ও বেসক্যাম্প।",
+      "aliases": [
+        { "value": "Sherkorpara", "kind": "transliteration", "weight": 0.9 },
+        { "value": "Sherkhar Para", "kind": "alternate_spelling", "weight": 0.88 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000007",
+      "slug": "sunsowang-para",
+      "name_en": "Sunsowang Para",
+      "name_bn": "সুনসং পাড়া",
+      "destination_type": "para",
+      "upazila_slug": "ruma",
+      "lat": 21.9261,
+      "lng": 92.5182,
+      "elevation_m": 710,
+      "difficulty": "hard",
+      "description_en": "Hill settlement positioned between Keokradong and Darjeeling Para along the eastern ridge.",
+      "description_bn": "কেওক্রাডং ও দার্জিলিং পাড়ার মধ্যবর্তী রিজ সংলগ্ন পাহাড়ি গ্রাম।",
+      "aliases": [
+        { "value": "Sunsang Para", "kind": "alternate_spelling", "weight": 0.92 },
+        { "value": "Sun Song Para", "kind": "transliteration", "weight": 0.85 },
+        { "value": "Shunshong Para", "kind": "transliteration", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000008",
+      "slug": "darjeeling-para",
+      "name_en": "Darjeeling Para",
+      "name_bn": "দার্জিলিং পাড়া",
+      "destination_type": "para",
+      "upazila_slug": "ruma",
+      "lat": 21.9585,
+      "lng": 92.5021,
+      "elevation_m": 820,
+      "difficulty": "moderate",
+      "description_en": "Clean ridge-top para just below Keokradong peak offering homestay accommodation and meals.",
+      "description_bn": "কেওক্রাডং চূড়ার ঠিক নিচে অবস্থিত পরিচ্ছন্ন পাহাড়ি পাড়া যেখানে হোমস্টে ও খাবারের ব্যবস্থা রয়েছে।",
+      "aliases": [
+        { "value": "Darjeelingpara", "kind": "transliteration", "weight": 0.92 },
+        { "value": "Darjiling Para", "kind": "alternate_spelling", "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000009",
+      "slug": "ruma-bazar",
+      "name_en": "Ruma Bazar",
+      "name_bn": "রুমা বাজার",
+      "destination_type": "admin_hub",
+      "upazila_slug": "ruma",
+      "lat": 22.0544,
+      "lng": 92.4161,
+      "elevation_m": 45,
+      "difficulty": "easy",
+      "description_en": "Upazila administrative and registration hub for Ruma treks toward Boga Lake, Keokradong, and Tajingdong.",
+      "description_bn": "বগা লেক, কেওক্রাডং ও তাজিংডং ট্রেকের প্রধান প্রশাসনিক নিবন্ধন ও যাতায়াত কেন্দ্র।",
+      "aliases": [
+        { "value": "Ruma", "kind": "abbreviated", "weight": 0.95 },
+        { "value": "Ruma Sadar", "kind": "alternate_spelling", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000010",
+      "slug": "thanchi-bazar",
+      "name_en": "Thanchi Bazar",
+      "name_bn": "থানচি বাজার",
+      "destination_type": "admin_hub",
+      "upazila_slug": "thanchi",
+      "lat": 21.7878,
+      "lng": 92.4294,
+      "elevation_m": 60,
+      "difficulty": "easy",
+      "description_en": "Sangu river gateway and administrative registration point for Thanchi, Remakri, Nafakhum, and Baklai treks.",
+      "description_bn": "সাঙ্গু নদীর তীরে থানচি, রেমাক্রি, নাফাখুম ও বাকলাই ট্রেকের প্রবেশদ্বার ও নিবন্ধন কেন্দ্র।",
+      "aliases": [
+        { "value": "Thanchi", "kind": "abbreviated", "weight": 0.95 },
+        { "value": "Thanchi Ghat", "kind": "alternate_spelling", "weight": 0.88 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000011",
+      "slug": "nafakhum",
+      "name_en": "Nafakhum Waterfall",
+      "name_bn": "নাফাখুম জলপ্রপাত",
+      "destination_type": "waterfall",
+      "upazila_slug": "thanchi",
+      "lat": 21.7145,
+      "lng": 92.5179,
+      "elevation_m": 180,
+      "difficulty": "moderate",
+      "description_en": "Powerful cascade along the Remakri river reached by boat from Thanchi and trekking past Remakri.",
+      "description_bn": "থানচি থেকে নৌকা ও রেমাক্রি হয়ে পৌঁছানো রেমাক্রি খালের প্রসিদ্ধ জলপ্রপাত।",
+      "aliases": [
+        { "value": "Nafakhum", "kind": "abbreviated", "weight": 0.95 },
+        { "value": "Naphakhum", "kind": "alternate_spelling", "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000012",
+      "slug": "amiakhum",
+      "name_en": "Amiakhum Waterfall",
+      "name_bn": "আমিয়াখুম জলপ্রপাত",
+      "destination_type": "waterfall",
+      "upazila_slug": "thanchi",
+      "lat": 21.6628,
+      "lng": 92.5675,
+      "elevation_m": 220,
+      "difficulty": "challenging",
+      "description_en": "Remote cascade near Thuishapara and Satvai Khum requiring full day trekking from Remakri.",
+      "description_bn": "থুইসাপাড়া ও সাতভাই খুম সংলগ্ন দুর্গম জলপ্রপাত।",
+      "aliases": [
+        { "value": "Amiakhum", "kind": "abbreviated", "weight": 0.95 },
+        { "value": "Amiyakum", "kind": "alternate_spelling", "weight": 0.88 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000013",
+      "slug": "remakri",
+      "name_en": "Remakri",
+      "name_bn": "রেমাক্রি",
+      "destination_type": "trailhead",
+      "upazila_slug": "thanchi",
+      "lat": 21.7276,
+      "lng": 92.4872,
+      "elevation_m": 135,
+      "difficulty": "moderate",
+      "description_en": "River confluence village and boat-to-trail staging point for Nafakhum and Amiakhum.",
+      "description_bn": "নাফাখুম ও আমিয়াখুম যাত্রার প্রধান নদী-সংযোগ গ্রাম ও ট্রেইলহেড।",
+      "aliases": [{ "value": "Remakri Bazar", "kind": "alternate_spelling", "weight": 0.9 }]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000014",
+      "slug": "tindu",
+      "name_en": "Tindu",
+      "name_bn": "তিন্দু",
+      "destination_type": "para",
+      "upazila_slug": "thanchi",
+      "lat": 21.7664,
+      "lng": 92.4648,
+      "elevation_m": 95,
+      "difficulty": "easy",
+      "description_en": "Sangu river settlement between Thanchi and Remakri known for Raja Pathor rapids.",
+      "description_bn": "থানচি ও রেমাক্রির মাঝে সাঙ্গু নদীর তীরে অবস্থিত সুন্দর পাড়া ও রাজাপাথর এলাকা।",
+      "aliases": [{ "value": "Tindu Bazar", "kind": "alternate_spelling", "weight": 0.9 }]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000015",
+      "slug": "saka-haphong",
+      "name_en": "Saka Haphong",
+      "name_bn": "সাকা হাফং",
+      "destination_type": "peak",
+      "upazila_slug": "thanchi",
+      "lat": 21.7867,
+      "lng": 92.6098,
+      "elevation_m": 1052,
+      "difficulty": "challenging",
+      "description_en": "High borderland ridge peak near Mowdok range in eastern Thanchi.",
+      "description_bn": "থানচির পূর্বাঞ্চলীয় মদক রেঞ্জের অন্যতম উচ্চতম শৃঙ্গ।",
+      "aliases": [
+        { "value": "Mowdok Taung", "kind": "local_exonym", "weight": 0.9 },
+        { "value": "Tlang Moy", "kind": "local_exonym", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000016",
+      "slug": "jadiphai-waterfall",
+      "name_en": "Jadiphai Waterfall",
+      "name_bn": "জাদিপাই ঝর্ণা",
+      "destination_type": "waterfall",
+      "upazila_slug": "ruma",
+      "lat": 21.9331,
+      "lng": 92.5318,
+      "elevation_m": 540,
+      "difficulty": "hard",
+      "description_en": "Steep jungle-valley waterfall accessed down from Keokradong and Passing Para.",
+      "description_bn": "কেওক্রাডং ও পাসিং পাড়া থেকে নিচে নেমে পৌঁছানো দুর্গম পাহাড়ি ঝর্ণা।",
+      "aliases": [{ "value": "Jadiphai", "kind": "abbreviated", "weight": 0.92 }]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000017",
+      "slug": "rijuk-waterfall",
+      "name_en": "Rijuk Waterfall",
+      "name_bn": "ঋজুক ঝর্ণা",
+      "destination_type": "waterfall",
+      "upazila_slug": "ruma",
+      "lat": 22.0258,
+      "lng": 92.4119,
+      "elevation_m": 80,
+      "difficulty": "easy",
+      "description_en": "Year-round Sangu riverside waterfall south of Ruma Bazar.",
+      "description_bn": "রুমা বাজারের দক্ষিণে সাঙ্গু নদীর তীরবর্তী বারোমাসি ঝর্ণা।",
+      "aliases": [{ "value": "Rijuk Jhorna", "kind": "transliteration", "weight": 0.9 }]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000018",
+      "slug": "debotakhum",
+      "name_en": "Debotakhum",
+      "name_bn": "দেবতাখুম",
+      "destination_type": "valley",
+      "upazila_slug": "rowangchhari",
+      "lat": 22.1592,
+      "lng": 92.3458,
+      "elevation_m": 160,
+      "difficulty": "moderate",
+      "description_en": "Narrow limestone canyon traversed by bamboo raft in Rowangchhari Upazila.",
+      "description_bn": "রোয়াংছড়ি উপজেলার পাথুরে গিরিখাত যা বাঁশের ভেলায় অতিক্রম করা হয়।",
+      "aliases": [{ "value": "Debota Khum", "kind": "alternate_spelling", "weight": 0.9 }]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000019",
+      "slug": "chimbuk-hill",
+      "name_en": "Chimbuk Hill",
+      "name_bn": "চিম্বুক পাহাড়",
+      "destination_type": "viewpoint",
+      "upazila_slug": "bandarban-sadar",
+      "lat": 22.0294,
+      "lng": 92.2662,
+      "elevation_m": 762,
+      "difficulty": "easy",
+      "description_en": "High roadside ridge viewpoint linking Bandarban Sadar to Ruma and Thanchi.",
+      "description_bn": "বান্দরবান সদর থেকে রুমা ও থানচিগামী সড়কের বিখ্যাত পাহাড়ি ভিউপয়েন্ট।",
+      "aliases": [{ "value": "Chimbuk", "kind": "abbreviated", "weight": 0.92 }]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000020",
+      "slug": "nilgiri",
+      "name_en": "Nilgiri",
+      "name_bn": "নীলগিরি",
+      "destination_type": "viewpoint",
+      "upazila_slug": "thanchi",
+      "lat": 21.9154,
+      "lng": 92.3229,
+      "elevation_m": 670,
+      "difficulty": "easy",
+      "description_en": "Cloud-line ridge viewpoint on the Chimbuk–Thanchi road.",
+      "description_bn": "চিম্বুক–থানচি সড়কের মেঘছোঁয়া রিজ ভিউপয়েন্ট।",
+      "aliases": [{ "value": "Nilgiri Hill", "kind": "alternate_spelling", "weight": 0.9 }]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000021",
+      "slug": "dim-pahar",
+      "name_en": "Dim Pahar",
+      "name_bn": "ডিম পাহাড়",
+      "destination_type": "viewpoint",
+      "upazila_slug": "alikadam",
+      "lat": 21.7418,
+      "lng": 92.3694,
+      "elevation_m": 830,
+      "difficulty": "easy",
+      "description_en": "High mountain road pass connecting Alikadam and Thanchi.",
+      "description_bn": "আলীকদম ও থানচি সংযোগকারী দেশের অন্যতম উঁচু পাহাড়ি গিরিপথ।",
+      "aliases": [
+        { "value": "Alikadam-Thanchi Road Pass", "kind": "alternate_spelling", "weight": 0.85 }
+      ]
+    }
+  ]
+}

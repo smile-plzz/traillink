@@ -324,7 +324,9 @@ export function searchDestinations<T extends SearchableDestination>(
 
     // Tier 3: Script-independent phonetic skeleton match on canonical names
     if (bestScore < 80 && querySkel.phoneticConsonant.length >= 3) {
-      const enStripped = toPhoneticSkeleton(stripGenericSuffix(enSkel.normalized) || enSkel.normalized);
+      const enStripped = toPhoneticSkeleton(
+        stripGenericSuffix(enSkel.normalized) || enSkel.normalized,
+      );
       if (
         enSkel.phoneticConsonant === querySkel.phoneticConsonant ||
         bnSkel.phoneticConsonant === querySkel.phoneticConsonant ||
@@ -336,7 +338,9 @@ export function searchDestinations<T extends SearchableDestination>(
 
     // Tier 4: Bounded Damerau-Levenshtein fallback for minor spelling typos
     if (bestScore < 60 && strippedQuerySkel.phoneticConsonant.length >= 4) {
-      const enStripped = toPhoneticSkeleton(stripGenericSuffix(enSkel.normalized) || enSkel.normalized);
+      const enStripped = toPhoneticSkeleton(
+        stripGenericSuffix(enSkel.normalized) || enSkel.normalized,
+      );
       const target = enStripped.phoneticConsonant;
       const dist = damerauLevenshtein(strippedQuerySkel.phoneticConsonant, target);
       const maxAllowed = target.length >= 8 ? 2 : 1;

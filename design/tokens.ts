@@ -22,12 +22,7 @@ export type VerificationLabel =
   | 'disputed';
 
 export type OfficialAccessStatus =
-  | 'open'
-  | 'restricted'
-  | 'permit_required'
-  | 'closed'
-  | 'seasonal_closure'
-  | 'unverified';
+  'open' | 'restricted' | 'permit_required' | 'closed' | 'seasonal_closure' | 'unverified';
 
 export type AvailabilityStatus = 'available' | 'limited' | 'full' | 'closed' | 'unknown';
 

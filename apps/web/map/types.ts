@@ -4,12 +4,7 @@
  */
 
 export type OfficialAccessStatus =
-  | 'open'
-  | 'restricted'
-  | 'permit_required'
-  | 'closed'
-  | 'seasonal_closure'
-  | 'unverified';
+  'open' | 'restricted' | 'permit_required' | 'closed' | 'seasonal_closure' | 'unverified';
 
 export interface GeoBounds {
   minLng: number;
